@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Diskora</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand"><img class="brand-mark" src="../assets/diskora-logo.png" alt="Diskora" /><span>diskora</span></div>
+      <div id="location" class="location">Nenhuma pasta selecionada</div>
+      <div class="actions"><button id="cancelButton" class="secondary hidden">Cancelar</button><button id="fullDiskButton" class="secondary">Analisar disco inteiro</button><button id="chooseButton">Analisar pasta</button></div>
+    </header>
+    <main id="emptyState" class="empty-state">
+      <div class="orb"><img src="../assets/diskora-logo.png" alt="" /></div>
+      <h1>Veja o espaço com clareza.</h1>
+      <p>Escolha uma pasta para descobrir imediatamente o que ocupa mais espaço.</p>
+      <div class="empty-actions"><button id="emptyFullDiskButton" class="secondary">Analisar disco inteiro</button><button id="emptyChooseButton">Escolher uma pasta</button></div>
+      <small>Os dados nunca saem do seu computador.</small>
+    </main>
+    <main id="dashboard" class="dashboard hidden">
+      <section class="summary">
+        <div><p class="eyebrow">UTILIZAÇÃO ANALISADA</p><strong id="totalSize">—</strong><span id="totalLabel">a ocupar espaço</span></div>
+        <div><p class="eyebrow">FICHEIROS</p><strong id="fileCount">—</strong><span>encontrados</span></div>
+        <div><p class="eyebrow">ACESSO</p><strong id="accessCount">—</strong><span>itens ignorados</span></div>
+        <div class="scan-status"><span id="statusDot" class="dot"></span><span id="statusText">Análise concluída</span></div>
+      </section>
+      <section class="content-grid">
+        <div class="panel tree-panel">
+          <div class="panel-title"><div><p class="eyebrow">ESTRUTURA</p><h2>Pastas e ficheiros</h2></div><span id="itemCount" class="muted"></span></div>
+          <div class="column-head"><span>Nome</span><span>Tamanho</span></div>
+          <div id="tree" class="tree"></div>
+        </div>
+        <div class="right-column">
+          <div class="panel map-panel"><div class="panel-title"><div><p class="eyebrow">MAPA DE ESPAÇO</p><h2>Os maiores itens</h2></div><span class="muted">proporcional ao espaço</span></div><div id="treemap" class="treemap"></div><p id="mapCaption" class="map-caption">Selecione uma pasta para ver a sua distribuição.</p></div>
+          <div id="details" class="panel details"><p class="eyebrow">SELECIONE UM ITEM</p><h3>Detalhes do item</h3><p>Escolha um bloco no mapa ou uma linha na árvore.</p></div>
+        </div>
+      </section>
+    </main>
+    <div id="overlay" class="overlay hidden"><div class="loader"></div><strong>A analisar a pasta…</strong><p id="progressText">A preparar</p></div>
+    <div id="permissionModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="permissionTitle">
+      <section class="permission-modal">
+        <div class="permission-icon">⌘</div>
+        <p class="eyebrow">PERMISSÃO NECESSÁRIA</p>
+        <h2 id="permissionTitle">O Diskora não conseguiu ler esta pasta.</h2>
+        <p id="permissionIntro">Para analisar algumas localizações do Mac, dê acesso ao disco à aplicação.</p>
+        <ol id="permissionSteps" class="permission-steps"></ol>
+        <div class="modal-actions"><button id="dismissPermissions" class="secondary">Agora não</button><button id="openPermissions">Abrir Definições</button></div>
+      </section>
+    </div>
+    <script src="renderer.js"></script>
+  </body>
+</html>

@@ -1,0 +1,52 @@
+{
+  "name": "diskora",
+  "version": "0.1.0",
+  "description": "A visual disk-space explorer for macOS, Windows and Linux.",
+  "main": "src/main.js",
+  "author": "Diskora contributors",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "package": "electron-builder --publish never",
+    "package:mac-app": "zsh scripts/build-macos-app.zsh",
+    "icon:mac": "zsh scripts/create-macos-icon.zsh",
+    "check": "node --check src/main.js && node --check src/preload.js"
+  },
+  "devDependencies": {
+    "electron": "^37.2.6",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "io.diskora.app",
+    "productName": "Diskora",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.utilities"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Utility"
+    }
+  },
+  "dependencies": {
+    "npm": "^12.2.3",
+    "run": "^2.1.14"
+  }
+}

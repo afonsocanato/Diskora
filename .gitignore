@@ -1,0 +1,6 @@
+.DS_Store
+node_modules/
+release/
+dist/
+.vite/
+npm-debug.log*
