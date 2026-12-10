@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Diskora — pré-visualização</title>
+    <link rel="stylesheet" href="../src/renderer/styles.css" />
+    <style>
+      body { min-width: 1440px; }
+      .preview-traffic { position: fixed; top: 19px; left: 23px; z-index: 2; display: flex; gap: 10px; }
+      .preview-traffic i { width: 13px; height: 13px; border-radius: 50%; background: #ff5f57; }
+      .preview-traffic i:nth-child(2) { background: #febc2e; }
+      .preview-traffic i:nth-child(3) { background: #28c840; }
+    </style>
+  </head>
+  <body class="platform-darwin">
+    <div class="preview-traffic"><i></i><i></i><i></i></div>
+    <header class="topbar">
+      <div class="brand"><img class="brand-mark" src="../src/assets/diskora-logo.png" alt="Diskora" /><span>diskora</span></div>
+      <div class="location">Dados de demonstração · Volume de trabalho</div>
+    </header>
+    <main class="dashboard">
+      <section class="workspace">
+        <aside class="sidebar">
+          <div class="sidebar-actions">
+            <div class="analysis-menu"><button id="chooseButton"><span class="action-icon"><svg viewBox="0 0 24 24"><path d="M3.5 7.5A2.5 2.5 0 0 1 6 5h4l2 2.5h6A2.5 2.5 0 0 1 20.5 10v6.5A2.5 2.5 0 0 1 18 19H6a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="m14.5 13.5 2 2m0-2-2 2"/></svg></span>Analisar pasta/disco <span class="menu-chevron"><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></span></button></div>
+            <button class="secondary icon-button"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+          </div>
+          <div class="panel tree-panel">
+            <div class="column-head"><span>Nome</span><span>Tamanho</span></div>
+            <div class="tree">
+              <div class="tree-row active"><button class="tree-toggle">▾</button><button class="tree-select"><span class="node-name"><span class="folder node-icon"><svg viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h4l2 2.5h7A2.5 2.5 0 0 1 21 10v6.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5Z"/></svg></span>Workspace</span></button><span class="node-size">48,6 GB</span></div>
+              <div class="tree-row" style="padding-left:36px"><button class="tree-toggle">▸</button><button class="tree-select"><span class="node-name"><span class="folder node-icon"><svg viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h4l2 2.5h7A2.5 2.5 0 0 1 21 10v6.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5Z"/></svg></span>Projetos</span></button><span class="node-size">21,4 GB</span></div>
+              <div class="tree-row" style="padding-left:36px"><button class="tree-toggle">▸</button><button class="tree-select"><span class="node-name"><span class="folder node-icon"><svg viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h4l2 2.5h7A2.5 2.5 0 0 1 21 10v6.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5Z"/></svg></span>Multimédia</span></button><span class="node-size">14,8 GB</span></div>
+              <div class="tree-row" style="padding-left:36px"><button class="tree-toggle">▸</button><button class="tree-select"><span class="node-name"><span class="folder node-icon"><svg viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h4l2 2.5h7A2.5 2.5 0 0 1 21 10v6.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5Z"/></svg></span>Arquivo</span></button><span class="node-size">8,9 GB</span></div>
+            </div>
+          </div>
+        </aside>
+        <section class="main-stage">
+          <section class="summary">
+            <div class="kpi-card"><span class="kpi-icon disk-icon"><svg viewBox="0 0 24 24"><path d="M5 5h14l1 14H4Z"/><path d="M8 9h8M9 16h6"/></svg></span><div class="kpi-copy"><p class="eyebrow">UTILIZAÇÃO ANALISADA</p><strong>48,6 GB</strong><span>a ocupar espaço</span></div></div>
+            <div class="kpi-card"><span class="kpi-icon files-icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v7c0 1.7 3.1 3 7 3s7-1.3 7-3V5M5 12v7c0 1.7 3.1 3 7 3s7-1.3 7-3v-7"/></svg></span><div class="kpi-copy"><p class="eyebrow">FICHEIROS</p><strong>28 409</strong><span>encontrados</span></div></div>
+            <div class="kpi-card"><span class="kpi-icon access-icon"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 3v9h9"/></svg></span><div class="kpi-copy"><p class="eyebrow">ACESSO</p><strong>0</strong><span>itens ignorados</span></div></div>
+          </section>
+          <section class="panel map-panel"><div class="treemap"><button class="tile tile-0" style="grid-column:span 6;grid-row:span 2"><span class="tile-heading"><b>Projetos</b><small>21,4 GB · 44,0%</small></span><span class="tile-children"><span class="tile-child"><b>Aplicações</b><small>12,6 GB</small></span><span class="tile-child"><b>Recursos</b><small>8,8 GB</small></span></span></button><button class="tile tile-1" style="grid-column:span 6;grid-row:span 2"><span class="tile-heading"><b>Multimédia</b><small>14,8 GB · 30,5%</small></span><span class="tile-children"><span class="tile-child"><b>Vídeos</b><small>9,2 GB</small></span><span class="tile-child"><b>Imagens</b><small>5,6 GB</small></span></span></button><button class="tile tile-2" style="grid-column:span 6"><span class="tile-heading"><b>Arquivo</b><small>8,9 GB · 18,3%</small></span><span class="tile-children"><span class="tile-child"><b>Cópias</b><small>8,9 GB</small></span></span></button><button class="tile tile-3" style="grid-column:span 6"><span class="tile-heading"><b>Outros</b><small>3,5 GB · 7,2%</small></span><span class="tile-children"><span class="tile-child"><b>Cache</b><small>3,5 GB</small></span></span></button></div></section>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

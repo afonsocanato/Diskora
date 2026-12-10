@@ -1,15 +1,16 @@
 const $ = (selector) => document.querySelector(selector);
 const elements = {
-  choose: $('#chooseButton'), emptyChoose: $('#emptyChooseButton'), fullDisk: $('#fullDiskButton'), emptyFullDisk: $('#emptyFullDiskButton'), cancel: $('#cancelButton'),
+  choose: $('#chooseButton'), analysisDropdown: $('#analysisDropdown'), chooseFolder: $('#chooseFolderOption'), chooseDisk: $('#chooseDiskOption'), emptyChoose: $('#emptyChooseButton'), fullDisk: $('#fullDiskButton'), emptyFullDisk: $('#emptyFullDiskButton'), cancel: $('#cancelButton'),
   location: $('#location'), empty: $('#emptyState'), dashboard: $('#dashboard'), overlay: $('#overlay'),
-  progress: $('#progressText'), tree: $('#tree'), map: $('#treemap'), details: $('#details'),
-  total: $('#totalSize'), files: $('#fileCount'), access: $('#accessCount'), itemCount: $('#itemCount'), status: $('#statusText'), mapCaption: $('#mapCaption'),
+  progress: $('#progressText'), tree: $('#tree'), map: $('#treemap'),
+  total: $('#totalSize'), files: $('#fileCount'), access: $('#accessCount'), status: $('#statusText'),
   permissionModal: $('#permissionModal'), permissionTitle: $('#permissionTitle'), permissionIntro: $('#permissionIntro'), permissionSteps: $('#permissionSteps'),
   openPermissions: $('#openPermissions'), dismissPermissions: $('#dismissPermissions')
 };
 let root = null;
 let selectedId = null;
 let expandedIds = new Set();
+let lastScanPath = null;
 const colors = ['#5b6ee8', '#9a71ed', '#d36fae', '#e47b5a', '#58aeb7', '#7199e4', '#77946e'];
 const bytes = new Intl.NumberFormat('pt-PT', { maximumFractionDigits: 1 });
 document.body.classList.add(`platform-${window.diskora.platform}`);
@@ -48,7 +49,12 @@ async function scanFullDisk() {
   const rootPath = await window.diskora.systemRoot();
   await scan(rootPath);
 }
+async function refreshCurrentScan() {
+  if (lastScanPath) await scan(lastScanPath);
+  else await chooseAndScan();
+}
 async function scan(folder) {
+  lastScanPath = folder;
   elements.overlay.classList.remove('hidden'); elements.cancel.classList.remove('hidden'); elements.progress.textContent = 'A preparar a varredura…';
   elements.location.textContent = folder;
   let result;
@@ -84,10 +90,10 @@ function showScanProblem(problem) {
 function render(inaccessible) {
   elements.empty.classList.add('hidden'); elements.dashboard.classList.remove('hidden');
   elements.total.textContent = formatSize(root.size); elements.files.textContent = formatNumber(root.files);
-  elements.access.textContent = formatNumber(inaccessible); elements.itemCount.textContent = `${formatNumber(root.children.length)} itens no topo`;
-  elements.status.textContent = 'Análise concluída'; renderTree(); renderMap(); renderDetails();
+  elements.access.textContent = formatNumber(inaccessible);
+  elements.status.textContent = 'Análise concluída'; renderTree(); renderMap();
 }
-function select(id) { selectedId = id; renderTree(); renderMap(); renderDetails(); }
+function select(id) { selectedId = id; renderTree(); renderMap(); }
 function toggleFolder(id) {
   if (expandedIds.has(id)) expandedIds.delete(id); else expandedIds.add(id);
   renderTree();
@@ -101,7 +107,8 @@ function renderTree() {
     toggle.setAttribute('aria-label', node.directory ? `${expandedIds.has(node.id) ? 'Recolher' : 'Expandir'} ${node.name}` : 'Ficheiro');
     if (node.directory) toggle.onclick = () => toggleFolder(node.id);
     const name = document.createElement('button'); name.className = 'tree-select';
-    name.innerHTML = `<span class="node-name"><span class="${node.directory ? 'folder' : 'file'}">${node.directory ? '■' : '·'}</span>${escapeHtml(node.name)}</span>`;
+    const icon = node.directory ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.4A2.4 2.4 0 0 1 5.4 5h4l1.8 2H18.6A2.4 2.4 0 0 1 21 9.4v7.2a2.4 2.4 0 0 1-2.4 2.4H5.4A2.4 2.4 0 0 1 3 16.6Z"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h6l4 4v14H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M13 3v5h5"/></svg>';
+    name.innerHTML = `<span class="node-name"><span class="${node.directory ? 'folder' : 'file'} node-icon">${icon}</span>${escapeHtml(node.name)}</span>`;
     name.onclick = () => select(node.id);
     const size = document.createElement('span'); size.className = 'node-size'; size.textContent = formatSize(node.size);
     row.append(toggle, name, size);
@@ -112,29 +119,40 @@ function renderTree() {
 function renderMap() {
   const selected = find(root, selectedId);
   const context = selected?.directory ? selected : root;
-  const candidates = context.children.filter(node => node.size > 0).slice(0, 14); elements.map.replaceChildren(...candidates.map((node, index) => {
-    const button = document.createElement('button'); button.className = `tile ${node.id === selectedId ? 'active' : ''}`;
+  const candidates = context.children.filter(node => node.size > 0).slice(0, 6); elements.map.replaceChildren(...candidates.map((node, index) => {
+    const button = document.createElement('button'); button.className = `tile tile-${index} ${node.id === selectedId ? 'active' : ''}`;
     const share = context.size ? node.size / context.size : 0;
-    const columns = Math.min(12, Math.max(2, Math.round(Math.sqrt(share) * 12)));
-    const rows = Math.min(4, Math.max(1, Math.ceil(share * 5)));
+    const columns = candidates.length <= 2 ? 6 : Math.min(8, Math.max(4, Math.round(Math.sqrt(share) * 10)));
+    const rows = candidates.length <= 2 ? 2 : Math.min(2, Math.max(1, Math.ceil(share * 3)));
     button.style.gridColumn = `span ${columns}`;
     button.style.gridRow = `span ${rows}`;
-    button.style.setProperty('--tile', colors[index % colors.length]);
-    button.innerHTML = `<span>${escapeHtml(node.name)}</span><small>${formatSize(node.size)}</small>`; button.onclick = () => select(node.id); return button;
+    const children = node.children.filter(child => child.size > 0).slice(0, 4);
+    const childMarkup = children.length
+      ? `<div class="tile-children">${children.map(child => `<span class="tile-child" data-node="${escapeHtml(child.id)}"><b>${escapeHtml(child.name)}</b><small>${formatSize(child.size)}</small></span>`).join('')}</div>`
+      : '<div class="tile-children empty-tiles"><span class="tile-child"><b>Ficheiros</b><small>Sem subdivisões visíveis</small></span></div>';
+    button.innerHTML = `<span class="tile-heading"><b>${escapeHtml(node.name)}</b><small>${formatSize(node.size)} · ${(share * 100).toFixed(1).replace('.', ',')}%</small></span>${childMarkup}`;
+    button.onclick = (event) => {
+      const childTarget = event.target.closest('[data-node]');
+      select(childTarget?.dataset.node || node.id);
+    };
+    return button;
   }));
-  elements.mapCaption.textContent = candidates.length
-    ? `${candidates.length} maiores itens em ${context.name} · clique num bloco para explorar.`
-    : 'Não existem itens com espaço contabilizável nesta localização.';
-}
-function renderDetails() {
-  const node = find(root, selectedId); if (!node) return;
-  const percent = root.size ? (node.size / root.size * 100).toFixed(1).replace('.', ',') : '0';
-  elements.details.innerHTML = `<p class="eyebrow">DETALHES DO ITEM</p><h3>${escapeHtml(node.name)}</h3><div class="details-grid"><b>Espaço</b><span>${formatSize(node.size)} · ${percent}%</span><b>Tipo</b><span>${node.directory ? 'Pasta' : 'Ficheiro'}</span><b>Itens</b><span>${formatNumber(node.files)} ficheiro${node.files === 1 ? '' : 's'}</span><b>Caminho</b><span title="${escapeHtml(node.path)}">${escapeHtml(node.path)}</span></div>`;
 }
 function escapeHtml(text) { const span = document.createElement('span'); span.textContent = text; return span.innerHTML; }
 
-elements.choose.onclick = chooseAndScan; elements.emptyChoose.onclick = chooseAndScan;
-elements.fullDisk.onclick = scanFullDisk; elements.emptyFullDisk.onclick = scanFullDisk;
+function toggleAnalysisMenu() {
+  const opening = elements.analysisDropdown.classList.contains('hidden');
+  elements.analysisDropdown.classList.toggle('hidden', !opening);
+  elements.choose.setAttribute('aria-expanded', String(opening));
+}
+elements.choose.onclick = (event) => { event.stopPropagation(); toggleAnalysisMenu(); };
+elements.chooseFolder.onclick = async () => { toggleAnalysisMenu(); await chooseAndScan(); };
+elements.chooseDisk.onclick = async () => { toggleAnalysisMenu(); await scanFullDisk(); };
+document.addEventListener('click', () => {
+  if (!elements.analysisDropdown.classList.contains('hidden')) toggleAnalysisMenu();
+});
+elements.emptyChoose.onclick = chooseAndScan;
+elements.fullDisk.onclick = refreshCurrentScan; elements.emptyFullDisk.onclick = scanFullDisk;
 elements.cancel.onclick = () => { window.diskora.cancelScan(); elements.progress.textContent = 'A cancelar…'; };
 elements.dismissPermissions.onclick = () => elements.permissionModal.classList.add('hidden');
 elements.openPermissions.onclick = () => window.diskora.openPermissions();

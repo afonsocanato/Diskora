@@ -10,6 +10,7 @@
     "dev": "electron .",
     "package": "electron-builder --publish never",
     "package:mac-app": "zsh scripts/build-macos-app.zsh",
+    "preview:capture": "electron scripts/capture-preview.js",
     "icon:mac": "zsh scripts/create-macos-icon.zsh",
     "check": "node --check src/main.js && node --check src/preload.js"
   },
