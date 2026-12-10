@@ -1,6 +1,6 @@
 # Diskora
 
-Um analisador de espaço em disco para macOS, Windows e Linux, inspirado no TreeSize. Escolha uma pasta e veja imediatamente o que ocupa mais espaço — numa árvore navegável e num mapa proporcional.
+Um analisador de espaço em disco para macOS, Windows e Linux. Escolha uma pasta e veja imediatamente o que ocupa mais espaço — numa árvore navegável e num mapa proporcional.
 
 <p align="center">
   <img src="src/assets/diskora-logo.png" width="120" alt="Logótipo Diskora" />
@@ -11,13 +11,13 @@ Um analisador de espaço em disco para macOS, Windows e Linux, inspirado no Tree
 ## Interface
 
 <p align="center">
-  <img src="docs/images/product-preview.png" alt="Diskora a analisar dados de demonstração" width="100%" />
+  <img src="docs/images/product-preview.png" alt="Diskora a analisar dados de demonstração" width="800" />
 </p>
 
 _Captura da interface com dados fictícios de demonstração._
 
 <p align="center">
-  <img src="docs/images/welcome-preview.png" alt="Ecrã inicial do Diskora" width="100%" />
+  <img src="docs/images/welcome-preview.png" alt="Ecrã inicial do Diskora" width="800" />
 </p>
 
 ## Funcionalidades
@@ -28,12 +28,6 @@ _Captura da interface com dados fictícios de demonstração._
 - Contagem de ficheiros, subpastas e itens inacessíveis
 - Mapa proporcional para identificar rapidamente os maiores consumidores
 - Pré-visualização de caminho completo e percentagem do total
-
-<p align="center">
-  <img src="src/assets/diskora-logo.png" width="64" alt="Ícone Diskora" />
-  <br />
-  <em>Descubra onde está o espaço.</em>
-</p>
 
 ## Executar
 
